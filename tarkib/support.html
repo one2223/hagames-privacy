@@ -5,21 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarkib — Support · Yordam</title>
 <meta name="description" content="Tarkib help: what the results mean, products that are not found, label reading, purchases and contact.">
+
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1F16" media="(prefers-color-scheme: dark)">
 <!-- No cookies, analytics, trackers, external fonts or scripts on this page. -->
 <style>
-:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--gold:#8A6A1F;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16}}
+:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--accent-soft:#E3EFE8;--gold:#8A6A1F;--pro:#E9C46A;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF;
+  --ok-bg:#E2F3E8;--ok:#0F5A3C;--check-bg:#FFF3D6;--check:#7A5A06;--found-bg:#FDE4E1;--found:#A3261B;--unknown-bg:#ECEBE6;--unknown:#4C554F;
+  --hero-a:#0B3F2A;--hero-b:#0F5A3C;--hero-ink:#FFFFFF;--hero-muted:#CFE5D8;--shadow:0 1px 2px rgba(22,32,26,.06),0 8px 24px rgba(22,32,26,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--accent-soft:#17352A;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16;
+  --ok-bg:#17352A;--ok:#8FD6B2;--check-bg:#3A3015;--check:#F2D27A;--found-bg:#3D1C18;--found:#F4A49A;--unknown-bg:#1E2A24;--unknown:#C2CEC6;
+  --hero-a:#07160F;--hero-b:#103A27;--hero-ink:#EEF3EF;--hero-muted:#B9D3C4;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+img{max-width:100%;height:auto}
 a{color:var(--accent);text-underline-offset:.15em;overflow-wrap:anywhere}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px;z-index:9}
 .skip:focus{left:.5rem;top:.5rem}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.wide .wrap{max-width:68rem}
 header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:1.25rem;padding-bottom:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;margin:0;padding:0}
@@ -31,12 +38,78 @@ h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
 .muted{color:var(--muted)}
 .path{font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem 1.25rem;margin:1rem 0}
-.button{display:inline-block;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:.8rem;margin:1rem 0 .3rem}
+.button{display:inline-flex;align-items:center;gap:.5rem;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.9rem;margin:1rem 0 .3rem}
 .langs{display:flex;gap:1rem;margin:1rem 0 0;padding:0;list-style:none}
 ul.list,ol.list{padding-inline-start:1.2rem}
 .list li{margin:.25rem 0}
 footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;padding-bottom:2rem;font-size:.95rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---- App page ---- */
+.switch{display:inline-flex;gap:.25rem;margin:.75rem 0 0;padding:.25rem;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.switch a{display:block;padding:.3rem .9rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.switch a.on{background:var(--accent);color:var(--bg)}
+@supports selector(:has(a)){
+  main:has(#uz:target) #en{display:none}
+  main:not(:has(#uz:target)) #uz{display:none}
+}
+.hero{position:relative;overflow:hidden;margin:1rem 0 0;border-radius:1.75rem;color:var(--hero-ink);background:radial-gradient(120% 90% at 100% 0%,rgba(233,196,106,.22),transparent 55%),linear-gradient(160deg,var(--hero-b),var(--hero-a));display:grid;gap:1.5rem;padding:2.25rem 1.5rem 0;grid-template-columns:1fr}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.4rem 0 .8rem;letter-spacing:-.01em}
+.hero .lead{color:var(--hero-muted);max-width:32rem}
+.hero .eyebrow{display:inline-block;margin:0;padding:.25rem .7rem;border-radius:999px;background:rgba(255,255,255,.12);color:var(--hero-ink);font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.hero .button{background:#FFFFFF;color:#0B3F2A}
+.hero .meta{color:var(--hero-muted);font-size:.92rem;margin:.6rem 0 0}
+.hero .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.hero .pills li{padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:.88rem;color:var(--hero-ink)}
+.hero-shot{align-self:end;justify-self:center;width:min(78%,19rem);margin:0}
+.hero-shot img{display:block;width:100%;border-radius:1.6rem 1.6rem 0 0;box-shadow:0 -6px 40px rgba(0,0,0,.35)}
+@media (min-width:52rem){.hero{grid-template-columns:1.15fr .85fr;padding:3.5rem 3rem 0;align-items:center}.hero-text{padding-bottom:3.5rem}.hero-shot{width:100%;max-width:20rem}}
+.section-title{font-size:clamp(1.5rem,3.6vw,2rem);margin:3.5rem 0 .4rem;letter-spacing:-.01em}
+.section-lead{color:var(--muted);margin:0 0 1.25rem;max-width:40rem}
+.answers{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.answers{grid-template-columns:1fr 1fr}}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
+.answer h3{margin:0 0 .35rem;font-size:1.15rem}
+.answer p{margin:.2rem 0 .8rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.28rem .7rem;border-radius:999px;font-size:.88rem;font-weight:700}
+.c-found{background:var(--found-bg);color:var(--found)}
+.c-check{background:var(--check-bg);color:var(--check)}
+.c-ok{background:var(--ok-bg);color:var(--ok)}
+.c-unknown{background:var(--unknown-bg);color:var(--unknown)}
+.gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem 1.25rem 1rem;margin:0 -1.25rem;list-style:none;scrollbar-width:thin}
+.gallery li{flex:0 0 auto;width:min(62vw,15rem);scroll-snap-align:center;margin:0}
+.gallery img{display:block;width:100%;border-radius:1.1rem;box-shadow:var(--shadow);background:var(--hero-b)}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:44rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:.5rem}
+.steps h3{margin:.1rem 0 .25rem;font-size:1.05rem}
+.steps p{margin:0;color:var(--muted);font-size:.98rem}
+.features{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media (min-width:40rem){.features{grid-template-columns:1fr 1fr}}
+@media (min-width:60rem){.features{grid-template-columns:repeat(3,1fr)}}
+.features li{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.features svg{width:1.9rem;height:1.9rem;color:var(--accent);margin-bottom:.35rem}
+.features h3{margin:.1rem 0 .3rem;font-size:1.05rem}
+.features p{margin:0;color:var(--muted);font-size:.98rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.plans{grid-template-columns:1fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem}
+.plan.pro{border:2px solid var(--pro)}
+.plan h3{margin:0 0 .5rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.badge{font-size:.75rem;font-weight:800;padding:.15rem .5rem;border-radius:.4rem;background:var(--pro);color:#14201A;letter-spacing:.04em}
+.plan ul{margin:0;padding-inline-start:1.1rem}
+.plan li{margin:.3rem 0}
+.plan .small{font-size:.92rem;color:var(--muted);margin:.8rem 0 0}
+.notes{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:3rem}
+@media (min-width:44rem){.notes{grid-template-columns:1fr 1fr}}
+.notes .card{margin:0;padding:1.1rem 1.3rem;border-radius:1.25rem}
+.notes h3{margin:.1rem 0 .35rem}
+.notes p{margin:0}
+.cta{margin:3.5rem 0 0;text-align:center;background:var(--accent-soft);border-radius:1.5rem;padding:2rem 1.25rem}
+.cta h2{margin:0 0 .3rem}
+.cta p{margin:0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -112,7 +185,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <h3 id="en-label">Reading the ingredients from a photo</h3>
     <ul class="list">
       <li>Photograph only the ingredient list, straight on and in good light. You can also choose a picture <span class="path">From photos</span>.</li>
-      <li>The text is read on your iPhone. AI then tidies it into a list of ingredients: 3 times a day free, 30 a day with Premium. When the limit is used up, you can still correct the text yourself.</li>
+      <li>The text is read on your iPhone. AI then tidies it into a list of ingredients: 20 times a day free, 50 a day with Premium. When the limit is used up, you can still correct the text yourself.</li>
       <li>Always look over the text before checking: a misread letter can change the result.</li>
       <li>The photo is not kept and never leaves your phone.</li>
     </ul>
@@ -178,7 +251,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <h3 id="uz-label">Tarkibni suratdan o'qitish</h3>
     <ul class="list">
       <li>Faqat tarkib qismini yorug' joyda, to'g'ridan suratga oling. Rasmni <span class="path">Galereyadan</span> ham tanlash mumkin.</li>
-      <li>Matn iPhone'ingizda o'qiladi. So'ng AI uni ingredientlar ro'yxatiga keltiradi: bepul — kuniga 3 marta, Premium bilan — kuniga 30 marta. Limit tugasa ham matnni o'zingiz tuzatib tekshirishingiz mumkin.</li>
+      <li>Matn iPhone'ingizda o'qiladi. So'ng AI uni ingredientlar ro'yxatiga keltiradi: bepul — kuniga 20 marta, Premium bilan — kuniga 50 marta. Limit tugasa ham matnni o'zingiz tuzatib tekshirishingiz mumkin.</li>
       <li>Tekshirishdan oldin matnni doim ko'zdan kechiring: noto'g'ri o'qilgan bitta harf natijani o'zgartirishi mumkin.</li>
       <li>Surat saqlanmaydi va telefondan chiqmaydi.</li>
     </ul>

@@ -3,23 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarkib — Halal Ingredient & E-Code Scanner</title>
-<meta name="description" content="Scan a barcode and see what is in the ingredients: E-codes, gelatin, alcohol, carmine and more. Food, cosmetics and household products. No account, no ads.">
+<title>Tarkib: Ingredient Scanner — Additives, Red 40 & E-codes</title>
+<meta name="description" content="Scan a pack and see what is in the ingredients: what you avoid, notes for your health, every E-code and US dye name, and a nutrition grade from A to E. No account, no ads.">
+<link rel="canonical" href="https://hagames.uz/tarkib/">
+<meta name="apple-itunes-app" content="app-id=6833124719">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagames.uz/tarkib/">
+<meta property="og:title" content="Tarkib: Ingredient Scanner">
+<meta property="og:description" content="Scan a pack and see what is in the ingredients — what you avoid and notes for your health, with the reason.">
+<meta property="og:image" content="https://hagames.uz/tarkib/img/en-01.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1F16" media="(prefers-color-scheme: dark)">
 <!-- No cookies, analytics, trackers, external fonts or scripts on this page. -->
 <style>
-:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--gold:#8A6A1F;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16}}
+:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--accent-soft:#E3EFE8;--gold:#8A6A1F;--pro:#E9C46A;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF;
+  --ok-bg:#E2F3E8;--ok:#0F5A3C;--check-bg:#FFF3D6;--check:#7A5A06;--found-bg:#FDE4E1;--found:#A3261B;--unknown-bg:#ECEBE6;--unknown:#4C554F;
+  --hero-a:#0B3F2A;--hero-b:#0F5A3C;--hero-ink:#FFFFFF;--hero-muted:#CFE5D8;--shadow:0 1px 2px rgba(22,32,26,.06),0 8px 24px rgba(22,32,26,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--accent-soft:#17352A;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16;
+  --ok-bg:#17352A;--ok:#8FD6B2;--check-bg:#3A3015;--check:#F2D27A;--found-bg:#3D1C18;--found:#F4A49A;--unknown-bg:#1E2A24;--unknown:#C2CEC6;
+  --hero-a:#07160F;--hero-b:#103A27;--hero-ink:#EEF3EF;--hero-muted:#B9D3C4;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+img{max-width:100%;height:auto}
 a{color:var(--accent);text-underline-offset:.15em;overflow-wrap:anywhere}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px;z-index:9}
 .skip:focus{left:.5rem;top:.5rem}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.wide .wrap{max-width:68rem}
 header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:1.25rem;padding-bottom:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;margin:0;padding:0}
@@ -31,15 +45,81 @@ h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
 .muted{color:var(--muted)}
 .path{font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem 1.25rem;margin:1rem 0}
-.button{display:inline-block;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:.8rem;margin:1rem 0 .3rem}
+.button{display:inline-flex;align-items:center;gap:.5rem;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.9rem;margin:1rem 0 .3rem}
 .langs{display:flex;gap:1rem;margin:1rem 0 0;padding:0;list-style:none}
 ul.list,ol.list{padding-inline-start:1.2rem}
 .list li{margin:.25rem 0}
 footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;padding-bottom:2rem;font-size:.95rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---- App page ---- */
+.switch{display:inline-flex;gap:.25rem;margin:.75rem 0 0;padding:.25rem;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.switch a{display:block;padding:.3rem .9rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.switch a.on{background:var(--accent);color:var(--bg)}
+@supports selector(:has(a)){
+  main:has(#uz:target) #en{display:none}
+  main:not(:has(#uz:target)) #uz{display:none}
+}
+.hero{position:relative;overflow:hidden;margin:1rem 0 0;border-radius:1.75rem;color:var(--hero-ink);background:radial-gradient(120% 90% at 100% 0%,rgba(233,196,106,.22),transparent 55%),linear-gradient(160deg,var(--hero-b),var(--hero-a));display:grid;gap:1.5rem;padding:2.25rem 1.5rem 0;grid-template-columns:1fr}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.4rem 0 .8rem;letter-spacing:-.01em}
+.hero .lead{color:var(--hero-muted);max-width:32rem}
+.hero .eyebrow{display:inline-block;margin:0;padding:.25rem .7rem;border-radius:999px;background:rgba(255,255,255,.12);color:var(--hero-ink);font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.hero .button{background:#FFFFFF;color:#0B3F2A}
+.hero .meta{color:var(--hero-muted);font-size:.92rem;margin:.6rem 0 0}
+.hero .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.hero .pills li{padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:.88rem;color:var(--hero-ink)}
+.hero-shot{align-self:end;justify-self:center;width:min(78%,19rem);margin:0}
+.hero-shot img{display:block;width:100%;border-radius:1.6rem 1.6rem 0 0;box-shadow:0 -6px 40px rgba(0,0,0,.35)}
+@media (min-width:52rem){.hero{grid-template-columns:1.15fr .85fr;padding:3.5rem 3rem 0;align-items:center}.hero-text{padding-bottom:3.5rem}.hero-shot{width:100%;max-width:20rem}}
+.section-title{font-size:clamp(1.5rem,3.6vw,2rem);margin:3.5rem 0 .4rem;letter-spacing:-.01em}
+.section-lead{color:var(--muted);margin:0 0 1.25rem;max-width:40rem}
+.answers{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.answers{grid-template-columns:1fr 1fr}}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
+.answer h3{margin:0 0 .35rem;font-size:1.15rem}
+.answer p{margin:.2rem 0 .8rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.28rem .7rem;border-radius:999px;font-size:.88rem;font-weight:700}
+.c-found{background:var(--found-bg);color:var(--found)}
+.c-check{background:var(--check-bg);color:var(--check)}
+.c-ok{background:var(--ok-bg);color:var(--ok)}
+.c-unknown{background:var(--unknown-bg);color:var(--unknown)}
+.gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem 1.25rem 1rem;margin:0 -1.25rem;list-style:none;scrollbar-width:thin}
+.gallery li{flex:0 0 auto;width:min(62vw,15rem);scroll-snap-align:center;margin:0}
+.gallery img{display:block;width:100%;border-radius:1.1rem;box-shadow:var(--shadow);background:var(--hero-b)}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:44rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:.5rem}
+.steps h3{margin:.1rem 0 .25rem;font-size:1.05rem}
+.steps p{margin:0;color:var(--muted);font-size:.98rem}
+.features{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media (min-width:40rem){.features{grid-template-columns:1fr 1fr}}
+@media (min-width:60rem){.features{grid-template-columns:repeat(3,1fr)}}
+.features li{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.features svg{width:1.9rem;height:1.9rem;color:var(--accent);margin-bottom:.35rem}
+.features h3{margin:.1rem 0 .3rem;font-size:1.05rem}
+.features p{margin:0;color:var(--muted);font-size:.98rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.plans{grid-template-columns:1fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem}
+.plan.pro{border:2px solid var(--pro)}
+.plan h3{margin:0 0 .5rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.badge{font-size:.75rem;font-weight:800;padding:.15rem .5rem;border-radius:.4rem;background:var(--pro);color:#14201A;letter-spacing:.04em}
+.plan ul{margin:0;padding-inline-start:1.1rem}
+.plan li{margin:.3rem 0}
+.plan .small{font-size:.92rem;color:var(--muted);margin:.8rem 0 0}
+.notes{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:3rem}
+@media (min-width:44rem){.notes{grid-template-columns:1fr 1fr}}
+.notes .card{margin:0;padding:1.1rem 1.3rem;border-radius:1.25rem}
+.notes h3{margin:.1rem 0 .35rem}
+.notes p{margin:0}
+.cta{margin:3.5rem 0 0;text-align:center;background:var(--accent-soft);border-radius:1.5rem;padding:2rem 1.25rem}
+.cta h2{margin:0 0 .3rem}
+.cta p{margin:0;color:var(--muted)}
 </style>
 </head>
-<body>
+<body class="wide">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="./">
@@ -63,85 +143,288 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
 </header>
 
 <main id="main" class="wrap">
-  <ul class="langs" aria-label="Language">
-    <li><a href="#en" hreflang="en">English</a></li>
-    <li><a href="#uz" hreflang="uz" lang="uz">O'zbekcha</a></li>
-  </ul>
-
   <section id="en" lang="en" aria-labelledby="en-title">
-    <h1 id="en-title">Tarkib: halal ingredient and E-code scanner</h1>
-    <p class="lead">Scan the code on a pack and see what is in the ingredients — with the reason for every finding.</p>
-    <a class="button" href="https://apps.apple.com/app/id6833124719">Download on the App Store</a>
-    <p class="muted">For iPhone, iOS 17 or later · English, O'zbekcha, Русский, العربية, Français, Deutsch</p>
-
-    <h2>Always free</h2>
-    <ul class="list">
-      <li>Scan barcodes (EAN, UPC) and DataMatrix and GS1 QR codes — food, cosmetics and household products</li>
-      <li>One of five clear results: Halal certificate found · No doubtful ingredients found · Needs checking · Contains … · Not enough information</li>
-      <li>Every E-code and ingredient that needs attention, with what it is made from and why</li>
-      <li>Not in the database? Read the ingredients from a photo or type them in, and the check is done on your phone</li>
-      <li>E-code table that works offline, with how each code is written on packs</li>
-      <li>Calories and the main nutrients, and a history of your last 30 checks</li>
+    <ul class="switch" aria-label="Language">
+      <li><a class="on" href="#en" hreflang="en" aria-current="true">English</a></li>
+      <li><a href="#uz" hreflang="uz" lang="uz">O'zbekcha</a></li>
     </ul>
 
-    <h2>Tarkib Premium (optional)</h2>
-    <ul class="list">
-      <li>More label readings tidied up by AI (30 a day instead of 3)</li>
-      <li>The full nutrition table, per 100 g and per portion</li>
-      <li>Unlimited history, favourites and search</li>
-      <li>Things I avoid: warnings for the main allergens are free; your own words and diet items with Premium</li>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Ingredient scanner for iPhone</p>
+        <h1 id="en-title">Know what's inside before you buy</h1>
+        <p class="lead">Scan the code on a pack and Tarkib shows what is in the ingredients — what you avoid and notes for your health, each with the reason.</p>
+        <a class="button" href="https://apps.apple.com/app/id6833124719">Download on the App Store</a>
+        <p class="meta">Free · iPhone, iOS 17 or later · English, O'zbekcha, Русский, العربية, Français, Deutsch</p>
+        <ul class="pills" aria-label="In short">
+          <li>No account</li>
+          <li>No ads</li>
+          <li>No scan limits</li>
+          <li>Photos stay on your iPhone</li>
+        </ul>
+      </div>
+      <figure class="hero-shot"><img src="img/en-hero.webp" width="640" height="1106" alt="Tarkib result for a strawberry yoghurt: carmine and gelatine found, with the reasons"></figure>
+    </div>
+
+    <h2 class="section-title">Two clear answers</h2>
+    <p class="section-lead">Every result has two cards, so you see at once what matters to you.</p>
+    <div class="answers">
+      <div class="answer">
+        <h3>What you avoid</h3>
+        <p>Is anything from your list in the ingredients? Pork, alcohol, ingredients from insects, vegan, the 14 EU allergens and more.</p>
+        <ul class="chips" aria-label="Answers">
+          <li class="c-found">Found</li>
+          <li class="c-check">Check it</li>
+          <li class="c-ok">None found</li>
+        </ul>
+      </div>
+      <div class="answer">
+        <h3>For health</h3>
+        <p>Notes on additives and ingredients, with a level from official sources (EU — EFSA, US — FDA, WHO — IARC) and the reason. Not medical advice.</p>
+        <ul class="chips" aria-label="Levels">
+          <li class="c-found">High</li>
+          <li class="c-check">Medium</li>
+          <li class="c-ok">Low</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">See it in the app</h2>
+    <ul class="gallery" aria-label="Screenshots">
+      <li><img src="img/en-01.webp" width="600" height="1304" loading="lazy" alt="Two clear answers: what you avoid and your health"></li>
+      <li><img src="img/en-02.webp" width="600" height="1304" loading="lazy" alt="US dye names, each with its E-code: Red 40 is E129"></li>
+      <li><img src="img/en-03.webp" width="600" height="1304" loading="lazy" alt="Scanner: the result comes up while the camera keeps running"></li>
+      <li><img src="img/en-04.webp" width="600" height="1304" loading="lazy" alt="Choose what you avoid: lifestyle, allergens, children, pregnancy"></li>
+      <li><img src="img/en-05.webp" width="600" height="1304" loading="lazy" alt="Cosmetics and cleaners: what each ingredient does and where it comes from"></li>
+      <li><img src="img/en-06.webp" width="600" height="1304" loading="lazy" alt="Night mode"></li>
+      <li><img src="img/en-07.webp" width="600" height="1304" loading="lazy" alt="Nutrition grade A to E and sugar shown as sugar cubes"></li>
+      <li><img src="img/en-08.webp" width="600" height="1304" loading="lazy" alt="Not in the database: photograph or type the ingredients"></li>
+      <li><img src="img/en-09.webp" width="600" height="1304" loading="lazy" alt="373 E-codes, offline"></li>
+      <li><img src="img/en-10.webp" width="600" height="1304" loading="lazy" alt="Premium: a warning for your own words"></li>
     </ul>
-    <p>Monthly, yearly (with a 3-day free trial for eligible new subscribers) or a one-time lifetime purchase, through the App Store.</p>
 
-    <div class="card">
-      <h2 style="margin-top:.4rem">A finding, not a fatwa</h2>
-      <p>Tarkib tells you what was found in the ingredients on the pack. It does not say whether a product is permitted. Notes follow the Hanafi school. If in doubt, ask the maker or a scholar.</p>
+    <h2 class="section-title">How it works</h2>
+    <ol class="steps">
+      <li><h3>Scan</h3><p>Barcodes (EAN, UPC), DataMatrix and GS1 QR codes on food, cosmetics and household products.</p></li>
+      <li><h3>See what's inside</h3><p>Every ingredient with a coloured dot and its reason: gelatine, alcohol, carmine (E120), shellac (E904), E471 and more.</p></li>
+      <li><h3>Decide for yourself</h3><p>Compare with the pack in your hand. Scan the next one straight away — the camera keeps running.</p></li>
+    </ol>
+
+    <h2 class="section-title">Everything you need</h2>
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>
+        <h3>Additives: E-codes and US names</h3>
+        <p>373 E-codes with their source, where they are permitted (EU, US) and how they are written on packs. Red 40, Yellow 5, BHT and more, each linked to its E-code. Works offline.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="7" height="7" rx="1.2"/><rect x="13" y="9" width="7" height="7" rx="1.2"/><rect x="8.5" y="3" width="7" height="6" rx="1.2"/><path d="M3 20h18"/></svg>
+        <h3>Nutrition, made visible</h3>
+        <p>The full table per 100 g, a nutrition grade from A to E (the 2023 algorithm), sugar shown as sugar cubes, and low, medium or high for sugars, fat and salt.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        <h3>Not in the database?</h3>
+        <p>Photograph the ingredient list or type it in. The photo is read on your iPhone; AI only tidies the text. Products you add are reviewed, then everyone sees them.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+        <h3>Cosmetics and cleaners too</h3>
+        <p>What each ingredient does and where it comes from — plant, mineral, synthetic or animal.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Private by design</h3>
+        <p>No account, no ads, no analytics. Photos never leave your iPhone, and your history stays on it.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>
+        <h3>Light by day, dark by night</h3>
+        <p>Night mode follows your phone. Six languages, including Arabic written right to left.</p>
+      </li>
+    </ul>
+
+    <h2 class="section-title">Free, with an optional Premium</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free for everyone</h3>
+        <ul>
+          <li>Scanning and both answers, with no scan limits</li>
+          <li>Choices of what you avoid, including the main allergens</li>
+          <li>The E-code table, the nutrition grade and the full table per 100 g</li>
+          <li>History of your last 30 checks</li>
+          <li>20 AI label readings a day</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Tarkib Premium <span class="badge">PRO</span></h3>
+        <ul>
+          <li>Nutrition per portion and for the whole pack, % of the daily amount and your own daily calories</li>
+          <li>Unlimited history, favourites and search</li>
+          <li>Your own words and diet items in what you avoid</li>
+        </ul>
+        <p class="small">Monthly, yearly (with a 3-day free trial for eligible new subscribers) or a one-time lifetime purchase, through the App Store.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h2 style="margin-top:.4rem">Private by design</h2>
-      <p>No account, no ads, no analytics. Photos never leave your iPhone, and your history stays on it. <a href="privacy.html">Privacy policy</a></p>
+    <div class="notes">
+      <div class="card">
+        <h3>A finding, not a verdict</h3>
+        <p>Tarkib tells you what was found in the ingredients on the pack. Recipes change, so compare with the pack in your hand. If in doubt, ask the maker.</p>
+      </div>
+      <div class="card">
+        <h3>Questions?</h3>
+        <p>See <a href="support.html">Support</a> and the <a href="privacy.html">Privacy policy</a>, or write to <a href="mailto:islam.yadgarov.677@gmail.com">islam.yadgarov.677@gmail.com</a>.</p>
+      </div>
     </div>
 
-    <p>Questions? See <a href="support.html">Support</a> or write to <a href="mailto:islam.yadgarov.677@gmail.com">islam.yadgarov.677@gmail.com</a>.</p>
+    <div class="cta">
+      <h2>Know what you eat</h2>
+      <p>Free on the App Store for iPhone.</p>
+      <a class="button" href="https://apps.apple.com/app/id6833124719">Download on the App Store</a>
+    </div>
   </section>
 
   <section id="uz" lang="uz" aria-labelledby="uz-title">
-    <h2 id="uz-title" style="font-size:2rem;margin-top:3rem">Tarkib: halol skaner — tarkib va E-kodlar</h2>
-    <p class="lead">Qadoqdagi kodni skanerlang va tarkibda nima borligini ko'ring — har bir topilma sababi bilan.</p>
-    <a class="button" href="https://apps.apple.com/app/id6833124719">App Store'dan yuklab olish</a>
-    <p class="muted">iPhone uchun, iOS 17 va undan yangi · ilova to'liq o'zbek tilida</p>
-
-    <h3>Doim bepul</h3>
-    <ul class="list">
-      <li>Shtrix-kod (EAN, UPC) DataMatrix va GS1 QR kodlarini skanerlash — oziq-ovqat, kosmetika va maishiy kimyo</li>
-      <li>Beshta aniq natijadan biri: Halol sertifikati bor · Shubhali tarkib topilmadi · Aniqlashtirish kerak · Tarkibida … bor · Ma'lumot yetarli emas</li>
-      <li>E'tibor talab qiladigan har bir E-kod va ingredient — nimadan olinishi va sababi bilan</li>
-      <li>Bazada yo'qmi? Tarkibni suratdan o'qiting yoki yozing — tekshiruv telefoningizda bajariladi</li>
-      <li>Internetsiz ishlaydigan E-kodlar jadvali — har kod qadoqda qanday yozilishi bilan</li>
-      <li>Kaloriya va asosiy ozuqa moddalari, oxirgi 30 ta tekshiruv tarixi</li>
+    <ul class="switch" aria-label="Til">
+      <li><a href="#en" hreflang="en" lang="en">English</a></li>
+      <li><a class="on" href="#uz" hreflang="uz" aria-current="true">O'zbekcha</a></li>
     </ul>
 
-    <h3>Tarkib Premium (ixtiyoriy)</h3>
-    <ul class="list">
-      <li>AI tozalaydigan ko'proq tarkib o'qish (kuniga 3 ta o'rniga 30 ta)</li>
-      <li>To'liq ozuqa jadvali — 100 g va porsiya uchun</li>
-      <li>Cheksiz tarix, sevimlilar va qidiruv</li>
-      <li>Men iste'mol qilmaydiganlar: asosiy allergenlar (laktoza, glyuten, yong'oq, yeryong'oq, soya, tuxum) — bepul; o'z so'zlaringiz va parhez (E621, palma yog'i, kofein) — Premium</li>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">iPhone uchun tarkib skaneri</p>
+        <h1 id="uz-title">Sotib olishdan oldin ichida nima borligini biling</h1>
+        <p class="lead">Qadoqdagi kodni skanerlang — Tarkib tarkibda nima borligini ko'rsatadi: siz iste'mol qilmaydigan narsalar va sog'liq uchun eslatmalar, har biri sababi bilan.</p>
+        <a class="button" href="https://apps.apple.com/app/id6833124719">App Store'dan yuklab olish</a>
+        <p class="meta">Bepul · iPhone, iOS 17 va undan yangi · ilova to'liq o'zbek tilida</p>
+        <ul class="pills" aria-label="Qisqacha">
+          <li>Akkauntsiz</li>
+          <li>Reklamasiz</li>
+          <li>Skanerlash cheklanmagan</li>
+          <li>Suratlar telefonda qoladi</li>
+        </ul>
+      </div>
+      <figure class="hero-shot"><img src="img/uz-hero.webp" width="640" height="1100" alt="Qulupnayli yogurt natijasi: karmin va jelatin topildi, sababi bilan"></figure>
+    </div>
+
+    <h2 class="section-title">Ikki aniq javob</h2>
+    <p class="section-lead">Har natijada ikki karta bor — siz uchun muhim narsa darrov ko'rinadi.</p>
+    <div class="answers">
+      <div class="answer">
+        <h3>Siz iste'mol qilmaydiganlar</h3>
+        <p>Ro'yxatingizdagi biror narsa tarkibda bormi? Cho'chqa, spirt, hasharotdan olinganlar, vegan, YI'ning 14 allergeni va boshqalar.</p>
+        <ul class="chips" aria-label="Javoblar">
+          <li class="c-found">Topildi</li>
+          <li class="c-check">Tekshirib ko'ring</li>
+          <li class="c-ok">Topilmadi</li>
+        </ul>
+      </div>
+      <div class="answer">
+        <h3>Sog'liq uchun</h3>
+        <p>Qo'shimcha va ingredientlar haqida eslatma — rasmiy manbalardagi daraja (YI — EFSA, AQSh — FDA, JSST — IARC) va sababi bilan. Tibbiy maslahat emas.</p>
+        <ul class="chips" aria-label="Darajalar">
+          <li class="c-found">Yuqori</li>
+          <li class="c-check">O'rta</li>
+          <li class="c-ok">Past</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">Ilovada qanday ko'rinadi</h2>
+    <ul class="gallery" aria-label="Skrinshotlar">
+      <li><img src="img/uz-01.webp" width="600" height="1304" loading="lazy" alt="Ikki aniq javob"></li>
+      <li><img src="img/uz-02.webp" width="600" height="1304" loading="lazy" alt="Skaner: natija kamera ishlab turganda chiqadi"></li>
+      <li><img src="img/uz-03.webp" width="600" height="1304" loading="lazy" alt="Nimani iste'mol qilmasligingizni tanlang"></li>
+      <li><img src="img/uz-04.webp" width="600" height="1304" loading="lazy" alt="Kosmetika va maishiy kimyo"></li>
+      <li><img src="img/uz-05.webp" width="600" height="1304" loading="lazy" alt="Tungi rejim"></li>
+      <li><img src="img/uz-06.webp" width="600" height="1304" loading="lazy" alt="Ozuqa bahosi A–E, shakar qand kubiklarida"></li>
+      <li><img src="img/uz-07.webp" width="600" height="1304" loading="lazy" alt="Bazada yo'q: tarkibni suratga oling yoki yozing"></li>
+      <li><img src="img/uz-08.webp" width="600" height="1304" loading="lazy" alt="373 ta E-kod, internetsiz"></li>
+      <li><img src="img/uz-09.webp" width="600" height="1304" loading="lazy" alt="AQSh bo'yoq nomlari va E-kodlari"></li>
+      <li><img src="img/uz-10.webp" width="600" height="1304" loading="lazy" alt="Premium: o'z so'zlaringiz uchun ogohlantirish"></li>
     </ul>
-    <p>Oylik, yillik (yangi obunachilar uchun 3 kunlik bepul sinov bilan) yoki bir martalik umrbod xarid — App Store orqali.</p>
 
-    <div class="card">
-      <h3 style="margin-top:.4rem">Topilma, fatvo emas</h3>
-      <p>Tarkib qadoqdagi tarkibda nima topilganini aytadi. Mahsulot mumkin yoki mumkin emasligi haqida hukm chiqarmaydi. Izohlar Hanafiy mazhabi bo'yicha. Shubha bo'lsa, ishlab chiqaruvchidan yoki olimdan so'rang.</p>
+    <h2 class="section-title">Qanday ishlaydi</h2>
+    <ol class="steps">
+      <li><h3>Skanerlang</h3><p>Shtrix-kod (EAN, UPC), DataMatrix va GS1 QR — oziq-ovqat, kosmetika va maishiy kimyo.</p></li>
+      <li><h3>Ichida nima borligini ko'ring</h3><p>Har ingredient rangli belgi va sababi bilan: jelatin, spirt, karmin (E120), shellak (E904), E471 va boshqalar.</p></li>
+      <li><h3>O'zingiz qaror qiling</h3><p>Qo'lingizdagi qadoq bilan solishtiring. Keyingisini darrov skanerlang — kamera ishlab turadi.</p></li>
+    </ol>
+
+    <h2 class="section-title">Kerakli hammasi</h2>
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>
+        <h3>Qo'shimchalar: E-kodlar va AQSh nomlari</h3>
+        <p>373 ta E-kod — manbasi, qayerda ruxsat etilgani (YI, AQSh) va qadoqda qanday yozilishi. Red 40, Yellow 5, BHT va boshqalar o'z E-kodi bilan. Internetsiz ishlaydi.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="7" height="7" rx="1.2"/><rect x="13" y="9" width="7" height="7" rx="1.2"/><rect x="8.5" y="3" width="7" height="6" rx="1.2"/><path d="M3 20h18"/></svg>
+        <h3>Ozuqa — ko'z bilan ko'rinadi</h3>
+        <p>100 g uchun to'liq jadval, A–E ozuqa bahosi (2023 algoritmi), shakar qand kubiklarida, shakar, yog' va tuz uchun past, o'rta yoki yuqori daraja.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        <h3>Bazada yo'qmi?</h3>
+        <p>Tarkibni suratga oling yoki yozing. Surat iPhone'ingizda o'qiladi, AI faqat matnni tartibga soladi. Siz qo'shgan mahsulot tekshirilgach, hammaga ko'rinadi.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+        <h3>Kosmetika va maishiy kimyo ham</h3>
+        <p>Har ingredient nima vazifa bajaradi va nimadan olinadi — o'simlik, mineral, sintetik yoki hayvon.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Maxfiylik — asosida</h3>
+        <p>Akkaunt, reklama va analitika yo'q. Suratlar iPhone'dan chiqmaydi, tarixingiz telefonda qoladi.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>
+        <h3>Kunduzi yorug', kechasi qorong'i</h3>
+        <p>Tungi rejim telefoningizga ergashadi. Olti til, jumladan o'ngdan chapga yoziladigan arabcha.</p>
+      </li>
+    </ul>
+
+    <h2 class="section-title">Bepul, xohlasangiz — Premium</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Hamma uchun bepul</h3>
+        <ul>
+          <li>Skanerlash va ikkala javob — cheklovsiz</li>
+          <li>Nimani iste'mol qilmasligingizni tanlash, asosiy allergenlar bilan</li>
+          <li>E-kodlar jadvali, ozuqa bahosi va 100 g uchun to'liq jadval</li>
+          <li>Oxirgi 30 ta tekshiruv tarixi</li>
+          <li>Kuniga 20 ta AI tarkib o'qishi</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Tarkib Premium <span class="badge">PRO</span></h3>
+        <ul>
+          <li>Porsiya va butun qadoq uchun ozuqa, kunlik me'yordan ulushi va o'z kunlik kaloriyangiz</li>
+          <li>Cheksiz tarix, sevimlilar va qidiruv</li>
+          <li>Iste'mol qilmaydiganlaringizga o'z so'zlaringiz va parhez bandlari</li>
+        </ul>
+        <p class="small">Oylik, yillik (yangi obunachilar uchun 3 kunlik bepul sinov bilan) yoki bir martalik umrbod xarid — App Store orqali.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:.4rem">Maxfiylik — asosida</h3>
-      <p>Akkaunt, reklama va analitika yo'q. Suratlar iPhone'dan chiqmaydi, tarixingiz telefonda qoladi. <a href="privacy.html#uz">Maxfiylik siyosati</a></p>
+    <div class="notes">
+      <div class="card">
+        <h3>Topilma, hukm emas</h3>
+        <p>Tarkib qadoqdagi tarkibda nima topilganini aytadi. Retseptlar o'zgaradi — qo'lingizdagi qadoq bilan solishtiring. Shubha bo'lsa, ishlab chiqaruvchidan so'rang.</p>
+      </div>
+      <div class="card">
+        <h3>Savollar bormi?</h3>
+        <p><a href="support.html#uz">Yordam</a> va <a href="privacy.html#uz">Maxfiylik siyosati</a> sahifalarini ko'ring yoki <a href="mailto:islam.yadgarov.677@gmail.com">islam.yadgarov.677@gmail.com</a> manziliga yozing.</p>
+      </div>
     </div>
 
-    <p>Savollar bormi? <a href="support.html#uz">Yordam</a> sahifasini ko'ring yoki <a href="mailto:islam.yadgarov.677@gmail.com">islam.yadgarov.677@gmail.com</a> manziliga yozing.</p>
+    <div class="cta">
+      <h2>Nima yeyayotganingizni biling</h2>
+      <p>iPhone uchun App Store'da bepul.</p>
+      <a class="button" href="https://apps.apple.com/app/id6833124719">App Store'dan yuklab olish</a>
+    </div>
   </section>
 </main>
 

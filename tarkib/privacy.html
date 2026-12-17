@@ -5,21 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarkib — Privacy Policy · Maxfiylik siyosati</title>
 <meta name="description" content="Tarkib privacy policy: no account, no ads, no analytics. Photos never leave your iPhone; history stays on it.">
+
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1F16" media="(prefers-color-scheme: dark)">
 <!-- No cookies, analytics, trackers, external fonts or scripts on this page. -->
 <style>
-:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--gold:#8A6A1F;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16}}
+:root{--bg:#F6F4EE;--card:#FFFFFF;--ink:#16201A;--muted:#4C554F;--line:#E3DFD4;--accent:#0F5A3C;--accent-soft:#E3EFE8;--gold:#8A6A1F;--pro:#E9C46A;--btn-bg:#0F5A3C;--btn-ink:#FFFFFF;
+  --ok-bg:#E2F3E8;--ok:#0F5A3C;--check-bg:#FFF3D6;--check:#7A5A06;--found-bg:#FDE4E1;--found:#A3261B;--unknown-bg:#ECEBE6;--unknown:#4C554F;
+  --hero-a:#0B3F2A;--hero-b:#0F5A3C;--hero-ink:#FFFFFF;--hero-muted:#CFE5D8;--shadow:0 1px 2px rgba(22,32,26,.06),0 8px 24px rgba(22,32,26,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1F16;--card:#12291E;--ink:#EEF3EF;--muted:#C2CEC6;--line:#21402F;--accent:#8FD6B2;--accent-soft:#17352A;--gold:#E9C46A;--btn-bg:#E9C46A;--btn-ink:#0C1F16;
+  --ok-bg:#17352A;--ok:#8FD6B2;--check-bg:#3A3015;--check:#F2D27A;--found-bg:#3D1C18;--found:#F4A49A;--unknown-bg:#1E2A24;--unknown:#C2CEC6;
+  --hero-a:#07160F;--hero-b:#103A27;--hero-ink:#EEF3EF;--hero-muted:#B9D3C4;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+img{max-width:100%;height:auto}
 a{color:var(--accent);text-underline-offset:.15em;overflow-wrap:anywhere}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.5rem .75rem;border-radius:8px;z-index:9}
 .skip:focus{left:.5rem;top:.5rem}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.wide .wrap{max-width:68rem}
 header.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding-top:1.25rem;padding-bottom:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;margin:0;padding:0}
@@ -31,12 +38,78 @@ h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
 .muted{color:var(--muted)}
 .path{font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem 1.25rem;margin:1rem 0}
-.button{display:inline-block;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:.8rem;margin:1rem 0 .3rem}
+.button{display:inline-flex;align-items:center;gap:.5rem;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.9rem;margin:1rem 0 .3rem}
 .langs{display:flex;gap:1rem;margin:1rem 0 0;padding:0;list-style:none}
 ul.list,ol.list{padding-inline-start:1.2rem}
 .list li{margin:.25rem 0}
 footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;padding-bottom:2rem;font-size:.95rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---- App page ---- */
+.switch{display:inline-flex;gap:.25rem;margin:.75rem 0 0;padding:.25rem;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.switch a{display:block;padding:.3rem .9rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.switch a.on{background:var(--accent);color:var(--bg)}
+@supports selector(:has(a)){
+  main:has(#uz:target) #en{display:none}
+  main:not(:has(#uz:target)) #uz{display:none}
+}
+.hero{position:relative;overflow:hidden;margin:1rem 0 0;border-radius:1.75rem;color:var(--hero-ink);background:radial-gradient(120% 90% at 100% 0%,rgba(233,196,106,.22),transparent 55%),linear-gradient(160deg,var(--hero-b),var(--hero-a));display:grid;gap:1.5rem;padding:2.25rem 1.5rem 0;grid-template-columns:1fr}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.4rem 0 .8rem;letter-spacing:-.01em}
+.hero .lead{color:var(--hero-muted);max-width:32rem}
+.hero .eyebrow{display:inline-block;margin:0;padding:.25rem .7rem;border-radius:999px;background:rgba(255,255,255,.12);color:var(--hero-ink);font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.hero .button{background:#FFFFFF;color:#0B3F2A}
+.hero .meta{color:var(--hero-muted);font-size:.92rem;margin:.6rem 0 0}
+.hero .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.hero .pills li{padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:.88rem;color:var(--hero-ink)}
+.hero-shot{align-self:end;justify-self:center;width:min(78%,19rem);margin:0}
+.hero-shot img{display:block;width:100%;border-radius:1.6rem 1.6rem 0 0;box-shadow:0 -6px 40px rgba(0,0,0,.35)}
+@media (min-width:52rem){.hero{grid-template-columns:1.15fr .85fr;padding:3.5rem 3rem 0;align-items:center}.hero-text{padding-bottom:3.5rem}.hero-shot{width:100%;max-width:20rem}}
+.section-title{font-size:clamp(1.5rem,3.6vw,2rem);margin:3.5rem 0 .4rem;letter-spacing:-.01em}
+.section-lead{color:var(--muted);margin:0 0 1.25rem;max-width:40rem}
+.answers{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.answers{grid-template-columns:1fr 1fr}}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
+.answer h3{margin:0 0 .35rem;font-size:1.15rem}
+.answer p{margin:.2rem 0 .8rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.28rem .7rem;border-radius:999px;font-size:.88rem;font-weight:700}
+.c-found{background:var(--found-bg);color:var(--found)}
+.c-check{background:var(--check-bg);color:var(--check)}
+.c-ok{background:var(--ok-bg);color:var(--ok)}
+.c-unknown{background:var(--unknown-bg);color:var(--unknown)}
+.gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem 1.25rem 1rem;margin:0 -1.25rem;list-style:none;scrollbar-width:thin}
+.gallery li{flex:0 0 auto;width:min(62vw,15rem);scroll-snap-align:center;margin:0}
+.gallery img{display:block;width:100%;border-radius:1.1rem;box-shadow:var(--shadow);background:var(--hero-b)}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:44rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:.5rem}
+.steps h3{margin:.1rem 0 .25rem;font-size:1.05rem}
+.steps p{margin:0;color:var(--muted);font-size:.98rem}
+.features{display:grid;gap:1rem;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media (min-width:40rem){.features{grid-template-columns:1fr 1fr}}
+@media (min-width:60rem){.features{grid-template-columns:repeat(3,1fr)}}
+.features li{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.15rem 1.25rem}
+.features svg{width:1.9rem;height:1.9rem;color:var(--accent);margin-bottom:.35rem}
+.features h3{margin:.1rem 0 .3rem;font-size:1.05rem}
+.features p{margin:0;color:var(--muted);font-size:.98rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.plans{grid-template-columns:1fr 1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.25rem 1.35rem}
+.plan.pro{border:2px solid var(--pro)}
+.plan h3{margin:0 0 .5rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.badge{font-size:.75rem;font-weight:800;padding:.15rem .5rem;border-radius:.4rem;background:var(--pro);color:#14201A;letter-spacing:.04em}
+.plan ul{margin:0;padding-inline-start:1.1rem}
+.plan li{margin:.3rem 0}
+.plan .small{font-size:.92rem;color:var(--muted);margin:.8rem 0 0}
+.notes{display:grid;gap:1rem;grid-template-columns:1fr;margin-top:3rem}
+@media (min-width:44rem){.notes{grid-template-columns:1fr 1fr}}
+.notes .card{margin:0;padding:1.1rem 1.3rem;border-radius:1.25rem}
+.notes h3{margin:.1rem 0 .35rem}
+.notes p{margin:0}
+.cta{margin:3.5rem 0 0;text-align:center;background:var(--accent-soft);border-radius:1.5rem;padding:2rem 1.25rem}
+.cta h2{margin:0 0 .3rem}
+.cta p{margin:0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -64,7 +137,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
 
 <main id="main" class="wrap">
   <h1>Privacy Policy <span class="muted" lang="uz">· Maxfiylik siyosati</span></h1>
-  <p class="muted">Effective date: 10 November 2026 · <span lang="uz">Kuchga kirish sanasi: 2026-yil 10-noyabr</span></p>
+  <p class="muted">Effective date: 17 December 2026 · <span lang="uz">Kuchga kirish sanasi: 2026-yil 17-dekabr</span></p>
   <ul class="langs" aria-label="Language">
     <li><a href="#en" hreflang="en">English</a></li>
     <li><a href="#uz" hreflang="uz" lang="uz">O'zbekcha</a></li>
@@ -93,13 +166,15 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <p>The camera is used to read barcodes and the ingredient list on a pack. If you choose a picture from your library, iOS gives Tarkib only that picture. Barcodes and text are recognised on your iPhone by Apple's built-in Vision technology. Photos and camera frames are never saved by the app and never leave your iPhone.</p>
 
     <h3>3. Information sent to our server</h3>
-    <p>Tarkib talks only to our own server, api.hagames.uz. Every request carries the random install number, the app version and the platform. The install number is not linked to your name, Apple Account or device identifiers; we use it to limit how often one device can make requests, and store it only in a hashed (one-way) form.</p>
+    <p>Tarkib talks only to our own server. Every request carries the random install number, the app version and the platform. The install number is not linked to your name, Apple Account or device identifiers; we use it to limit how often one device can make requests, and store it only in a hashed (one-way) form.</p>
     <ul class="list">
       <li><strong>Product lookup.</strong> When you scan or type a code, the app sends that code. Our server answers from its own product database or asks Open Food Facts and Open Beauty Facts for it — only the code goes to them, from our server, not from your iPhone. The result is worked out on your iPhone.</li>
-      <li><strong>Ingredient lists you check.</strong> When you check an ingredient list for a product that has a code, the app sends the code, the text, the product type, the name you typed (if any) and whether the text came from a photo. We review it; once approved, the product's ingredients and name become part of the shared database that every user sees, without anything that identifies you. Please do not type personal information into these fields. Text checked without a code is not sent.</li>
-      <li><strong>AI tidy-up of label text.</strong> When you read a label from a photo, the recognised text (not the photo) and the product type are sent to our server, which asks Anthropic's Claude AI to tidy it into a list of ingredients and return it. We do not store the text; we record only the number of requests and their cost, with the hashed install number, to apply daily limits. Anthropic acts as our service provider and, under its commercial terms, does not use this text to train its models. The AI never decides the result.</li>
+      <li><strong>Products you add.</strong> When you check an ingredient list for a product that has a code, or add a product that is not in our database, the app sends the code, the ingredient text, the product type, the name and brand (if any), the nutrition table (if you add one) and how the text was entered (typed or read from a photo). We review it; once approved, the product's ingredients and name become part of the shared database that every user sees, without anything that identifies you. Please do not type personal information into these fields. Text checked without a code is not sent.</li>
+      <li><strong>Status of what you added and Premium days.</strong> The server keeps which products were sent from your install (with the hashed install number only), so the app can show "Products I added", tell you when one is approved, and count the free Premium days earned for approved products. The app asks for this status itself, including in the background through iOS; nothing new is sent.</li>
+      <li><strong>Feedback and requests.</strong> If you mark a result as right or wrong, or ask for a product to be added, the app sends the code and that answer.</li>
+      <li><strong>AI tidy-up of label text.</strong> When you read a label from a photo, the recognised text (not the photo) and the product type are sent to our server, which asks Anthropic's Claude AI to tidy it into a list of ingredients (and, for photos of a pack, its name, brand and nutrition table) and return it. We do not store the text; we record only the number of requests and their cost, with the hashed install number, to apply daily limits. Anthropic acts as our service provider and, under its commercial terms, does not use this text to train its models. The AI never decides the result.</li>
       <li><strong>Report a mistake.</strong> The code, the reason you chose and your comment, if you write one.</li>
-      <li><strong>Purchases.</strong> After a purchase, the app sends Apple's signed transaction to our server. It contains the product, dates and transaction numbers assigned by Apple — not your name, email address or Apple Account. We use it for our records and to apply the Premium AI limit. Premium itself is unlocked on your iPhone by Apple's StoreKit and works even if our server is unavailable.</li>
+      <li><strong>Purchases.</strong> After a purchase, the app sends Apple's signed transaction to our server. It contains the product, dates and transaction numbers assigned by Apple — not your name, email address or Apple Account. We use it for our records and to apply the Premium AI limit. Premium itself is unlocked on your iPhone by Apple's StoreKit and works even if our server is unavailable. Free Premium days earned for added products are given by our server for your install.</li>
     </ul>
     <p>Our server is operated by us on a rented virtual server. Like any web server it keeps standard access logs (such as IP address, time and request) for a short time, for security. We keep submissions and reports as long as needed to maintain the product database.</p>
 
@@ -148,13 +223,15 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <p>Kamera shtrix-kodni va qadoqdagi tarkibni o'qish uchun ishlatiladi. Galereyadan rasm tanlasangiz, iOS Tarkib'ga faqat o'sha rasmni beradi. Kod va matn iPhone'ingizda Apple'ning o'rnatilgan Vision texnologiyasi bilan aniqlanadi. Suratlar va kamera kadrlari ilovada saqlanmaydi va iPhone'dan hech qachon chiqmaydi.</p>
 
     <h3>3. Serverimizga yuboriladigan ma'lumotlar</h3>
-    <p>Tarkib faqat o'zimizning serverimiz — api.hagames.uz bilan bog'lanadi. Har bir so'rovda tasodifiy o'rnatish raqami, ilova versiyasi va platforma bo'ladi. O'rnatish raqami ismingiz, Apple Account yoki qurilma identifikatorlari bilan bog'lanmagan; undan bitta qurilma qancha so'rov yuborishini cheklash uchun foydalanamiz va uni faqat xeshlangan (qaytarib bo'lmaydigan) shaklda saqlaymiz.</p>
+    <p>Tarkib faqat o'zimizning serverimiz bilan bog'lanadi. Har bir so'rovda tasodifiy o'rnatish raqami, ilova versiyasi va platforma bo'ladi. O'rnatish raqami ismingiz, Apple Account yoki qurilma identifikatorlari bilan bog'lanmagan; undan bitta qurilma qancha so'rov yuborishini cheklash uchun foydalanamiz va uni faqat xeshlangan (qaytarib bo'lmaydigan) shaklda saqlaymiz.</p>
     <ul class="list">
       <li><strong>Mahsulotni topish.</strong> Kodni skanerlasangiz yoki yozsangiz, ilova shu kodni yuboradi. Serverimiz o'z bazasidan javob beradi yoki Open Food Facts va Open Beauty Facts'dan so'raydi — ularga faqat kod, iPhone'ingizdan emas, serverimizdan boradi. Natija iPhone'ingizda hisoblanadi.</li>
-      <li><strong>Siz tekshirgan tarkib.</strong> Kodi bor mahsulot tarkibini tekshirsangiz, ilova kodni, matnni, mahsulot turini, siz yozgan nomni (bo'lsa) va matn suratdan olinganmi — shuni yuboradi. Biz uni ko'rib chiqamiz; tasdiqlangach, mahsulot tarkibi va nomi hamma foydalanuvchi ko'radigan umumiy bazaga qo'shiladi — sizni aniqlaydigan hech narsasiz. Bu maydonlarga shaxsiy ma'lumot yozmang. Kodsiz tekshirilgan matn yuborilmaydi.</li>
-      <li><strong>Tarkib matnini AI bilan tozalash.</strong> Tarkibni suratdan o'qitganingizda aniqlangan matn (surat emas) va mahsulot turi serverimizga yuboriladi; server Anthropic kompaniyasining Claude AI'sidan uni ingredientlar ro'yxatiga keltirib qaytarishni so'raydi. Biz matnni saqlamaymiz; kunlik limit uchun faqat so'rovlar soni va narxini xeshlangan o'rnatish raqami bilan yozib boramiz. Anthropic bizning xizmat ko'rsatuvchimiz sifatida ishlaydi va tijoriy shartlariga ko'ra bu matndan o'z modellarini o'qitishda foydalanmaydi. Natijani AI hech qachon belgilamaydi.</li>
+      <li><strong>Siz qo'shgan mahsulotlar.</strong> Kodi bor mahsulot tarkibini tekshirsangiz yoki bazada yo'q mahsulotni qo'shsangiz, ilova kodni, tarkib matnini, mahsulot turini, nomi va brendini (bo'lsa), ozuqa jadvalini (qo'shsangiz) va matn qanday kiritilganini (yozilgan yoki suratdan o'qilgan) yuboradi. Biz uni ko'rib chiqamiz; tasdiqlangach, mahsulot tarkibi va nomi hamma foydalanuvchi ko'radigan umumiy bazaga qo'shiladi — sizni aniqlaydigan hech narsasiz. Bu maydonlarga shaxsiy ma'lumot yozmang. Kodsiz tekshirilgan matn yuborilmaydi.</li>
+      <li><strong>Qo'shganlaringiz holati va Premium kunlari.</strong> Server qaysi mahsulotlar sizning o'rnatishingizdan yuborilganini (faqat xeshlangan o'rnatish raqami bilan) saqlaydi — ilova "Men qo'shgan mahsulotlar"ni ko'rsatishi, tasdiqlanganda xabar berishi va tasdiqlangan mahsulotlar uchun bepul Premium kunlarini sanashi uchun. Ilova bu holatni o'zi so'raydi, iOS orqali fonda ham; yangi ma'lumot yuborilmaydi.</li>
+      <li><strong>Baho va so'rovlar.</strong> Natijani to'g'ri yoki noto'g'ri deb belgilasangiz yoki mahsulot qo'shilishini so'rasangiz, ilova kodni va shu javobni yuboradi.</li>
+      <li><strong>Tarkib matnini AI bilan tozalash.</strong> Tarkibni suratdan o'qitganingizda aniqlangan matn (surat emas) va mahsulot turi serverimizga yuboriladi; server Anthropic kompaniyasining Claude AI'sidan uni ingredientlar ro'yxatiga (qadoq suratlarida — nomi, brendi va ozuqa jadvaliga ham) keltirib qaytarishni so'raydi. Biz matnni saqlamaymiz; kunlik limit uchun faqat so'rovlar soni va narxini xeshlangan o'rnatish raqami bilan yozib boramiz. Anthropic bizning xizmat ko'rsatuvchimiz sifatida ishlaydi va tijoriy shartlariga ko'ra bu matndan o'z modellarini o'qitishda foydalanmaydi. Natijani AI hech qachon belgilamaydi.</li>
       <li><strong>Xato haqida xabar.</strong> Kod, siz tanlagan sabab va izohingiz (yozsangiz).</li>
-      <li><strong>Xaridlar.</strong> Xariddan keyin ilova Apple imzolagan tranzaksiyani serverimizga yuboradi. Unda mahsulot, sanalar va Apple bergan tranzaksiya raqamlari bo'ladi — ismingiz, email manzilingiz yoki Apple Account emas. Undan hisob yuritish va Premium AI limitini qo'llash uchun foydalanamiz. Premium'ning o'zi iPhone'ingizda Apple StoreKit orqali ochiladi va serverimiz ishlamasa ham ishlayveradi.</li>
+      <li><strong>Xaridlar.</strong> Xariddan keyin ilova Apple imzolagan tranzaksiyani serverimizga yuboradi. Unda mahsulot, sanalar va Apple bergan tranzaksiya raqamlari bo'ladi — ismingiz, email manzilingiz yoki Apple Account emas. Undan hisob yuritish va Premium AI limitini qo'llash uchun foydalanamiz. Premium'ning o'zi iPhone'ingizda Apple StoreKit orqali ochiladi va serverimiz ishlamasa ham ishlayveradi. Qo'shilgan mahsulotlar uchun bepul Premium kunlarini o'rnatishingiz uchun serverimiz beradi.</li>
     </ul>
     <p>Serverimizni ijaraga olingan virtual serverda o'zimiz boshqaramiz. Har qanday veb-server kabi u xavfsizlik uchun qisqa muddat standart kirish jurnallarini (IP manzil, vaqt, so'rov kabi) saqlaydi. Yuborilgan tarkiblar va xabarlarni mahsulot bazasini yuritish uchun kerakli muddatgacha saqlaymiz.</p>
 
