@@ -57,8 +57,8 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
 .switch a{display:block;padding:.3rem .9rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
 .switch a.on{background:var(--accent);color:var(--bg)}
 @supports selector(:has(a)){
-  main:has(#uz:target) #en{display:none}
-  main:not(:has(#uz:target)) #uz{display:none}
+  main:has(#uz:target) #en,main:has(#ru:target) #en{display:none}
+  main:not(:has(#uz:target)) #uz,main:not(:has(#ru:target)) #ru{display:none}
 }
 .hero{position:relative;overflow:hidden;margin:1rem 0 0;border-radius:1.75rem;color:var(--hero-ink);background:radial-gradient(120% 90% at 100% 0%,rgba(233,196,106,.22),transparent 55%),linear-gradient(160deg,var(--hero-b),var(--hero-a));display:grid;gap:1.5rem;padding:2.25rem 1.5rem 0;grid-template-columns:1fr}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.4rem 0 .8rem;letter-spacing:-.01em}
@@ -147,6 +147,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <ul class="switch" aria-label="Language">
       <li><a class="on" href="#en" hreflang="en" aria-current="true">English</a></li>
       <li><a href="#uz" hreflang="uz" lang="uz">O'zbekcha</a></li>
+      <li><a href="#ru" hreflang="ru" lang="ru">Русский</a></li>
     </ul>
 
     <div class="hero">
@@ -289,6 +290,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
     <ul class="switch" aria-label="Til">
       <li><a href="#en" hreflang="en" lang="en">English</a></li>
       <li><a class="on" href="#uz" hreflang="uz" aria-current="true">O'zbekcha</a></li>
+      <li><a href="#ru" hreflang="ru" lang="ru">Русский</a></li>
     </ul>
 
     <div class="hero">
@@ -424,6 +426,149 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
       <h2>Nima yeyayotganingizni biling</h2>
       <p>iPhone uchun App Store'da bepul.</p>
       <a class="button" href="https://apps.apple.com/app/id6833124719">App Store'dan yuklab olish</a>
+    </div>
+  </section>
+
+  <section id="ru" lang="ru" aria-labelledby="ru-title">
+    <ul class="switch" aria-label="Язык">
+      <li><a href="#en" hreflang="en" lang="en">English</a></li>
+      <li><a href="#uz" hreflang="uz" lang="uz">O'zbekcha</a></li>
+      <li><a class="on" href="#ru" hreflang="ru" aria-current="true">Русский</a></li>
+    </ul>
+
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Сканер состава для iPhone</p>
+        <h1 id="ru-title">Узнайте, что внутри, ещё до покупки</h1>
+        <p class="lead">Отсканируйте код на упаковке — Tarkib покажет, что есть в составе: то, чего вы избегаете, и заметки для здоровья, каждое с объяснением.</p>
+        <a class="button" href="https://apps.apple.com/app/id6833124719">Загрузить в App Store</a>
+        <p class="meta">Бесплатно · iPhone, iOS 17 и новее · приложение полностью на русском</p>
+        <ul class="pills" aria-label="Коротко">
+          <li>Без аккаунта</li>
+          <li>Без рекламы</li>
+          <li>Сканирование без ограничений</li>
+          <li>Фото остаются на iPhone</li>
+        </ul>
+      </div>
+      <figure class="hero-shot"><img src="img/ru-hero.webp" width="640" height="1106" alt="Результат для клубничного йогурта: найдены кармин и желатин, с объяснением"></figure>
+    </div>
+
+    <h2 class="section-title">Два понятных ответа</h2>
+    <p class="section-lead">В каждом результате две карточки — сразу видно то, что важно именно вам.</p>
+    <div class="answers">
+      <div class="answer">
+        <h3>Чего вы избегаете</h3>
+        <p>Есть ли в составе что-то из вашего списка? Свинина, спирт, ингредиенты из насекомых, веганство, 14 аллергенов ЕС и другое.</p>
+        <ul class="chips" aria-label="Ответы">
+          <li class="c-found">Найдено</li>
+          <li class="c-check">Проверьте</li>
+          <li class="c-ok">Не найдено</li>
+        </ul>
+      </div>
+      <div class="answer">
+        <h3>Для здоровья</h3>
+        <p>Заметки о добавках и ингредиентах — уровень по официальным источникам (ЕС — EFSA, США — FDA, ВОЗ — IARC) и причина. Не медицинский совет.</p>
+        <ul class="chips" aria-label="Уровни">
+          <li class="c-found">Высокий</li>
+          <li class="c-check">Средний</li>
+          <li class="c-ok">Низкий</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">Как это выглядит в приложении</h2>
+    <ul class="gallery" aria-label="Скриншоты">
+      <li><img src="img/ru-01.webp" width="600" height="1304" loading="lazy" alt="Два понятных ответа"></li>
+      <li><img src="img/ru-02.webp" width="600" height="1304" loading="lazy" alt="Сканер: результат появляется, пока работает камера"></li>
+      <li><img src="img/ru-03.webp" width="600" height="1304" loading="lazy" alt="Выберите, чего вы избегаете"></li>
+      <li><img src="img/ru-04.webp" width="600" height="1304" loading="lazy" alt="Косметика и бытовая химия"></li>
+      <li><img src="img/ru-05.webp" width="600" height="1304" loading="lazy" alt="Ночной режим"></li>
+      <li><img src="img/ru-06.webp" width="600" height="1304" loading="lazy" alt="Оценка питательности от A до E, сахар в кубиках"></li>
+      <li><img src="img/ru-07.webp" width="600" height="1304" loading="lazy" alt="Нет в базе: сфотографируйте или введите состав"></li>
+      <li><img src="img/ru-08.webp" width="600" height="1304" loading="lazy" alt="373 Е-кода без интернета"></li>
+      <li><img src="img/ru-09.webp" width="600" height="1304" loading="lazy" alt="Названия красителей США и их Е-коды"></li>
+      <li><img src="img/ru-10.webp" width="600" height="1304" loading="lazy" alt="Premium: предупреждение для своих слов"></li>
+    </ul>
+
+    <h2 class="section-title">Как это работает</h2>
+    <ol class="steps">
+      <li><h3>Сканируйте</h3><p>Штрихкоды (EAN, UPC), DataMatrix и GS1 QR — продукты питания, косметика и бытовая химия.</p></li>
+      <li><h3>Смотрите, что внутри</h3><p>Каждый ингредиент с цветной точкой и причиной: желатин, спирт, кармин (E120), шеллак (E904), E471 и другие.</p></li>
+      <li><h3>Решайте сами</h3><p>Сверьтесь с упаковкой в руках. Следующую можно сканировать сразу — камера продолжает работать.</p></li>
+    </ol>
+
+    <h2 class="section-title">Всё, что нужно</h2>
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>
+        <h3>Добавки: Е-коды и названия США</h3>
+        <p>373 Е-кода: источник, где разрешён (ЕС, США) и как пишется на упаковках. Red 40, Yellow 5, BHT и другие — со своим Е-кодом. Работает без интернета.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="7" height="7" rx="1.2"/><rect x="13" y="9" width="7" height="7" rx="1.2"/><rect x="8.5" y="3" width="7" height="6" rx="1.2"/><path d="M3 20h18"/></svg>
+        <h3>Пищевая ценность — наглядно</h3>
+        <p>Полная таблица на 100 г, оценка питательности от A до E (алгоритм 2023 года), сахар в кубиках, а для сахаров, жиров и соли — мало, средне или много.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        <h3>Нет в базе?</h3>
+        <p>Сфотографируйте состав или введите его. Фото читается на iPhone, ИИ только приводит текст в порядок. Добавленные вами товары проходят проверку и становятся видны всем.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+        <h3>И косметика, и бытовая химия</h3>
+        <p>Для чего нужен каждый ингредиент и из чего он получен — растительный, минеральный, синтетический или животный.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Конфиденциальность прежде всего</h3>
+        <p>Без аккаунта, без рекламы, без аналитики. Фото не покидают iPhone, история хранится на телефоне.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>
+        <h3>Светлая днём, тёмная ночью</h3>
+        <p>Ночной режим следует за настройкой телефона. Шесть языков, включая арабский с письмом справа налево.</p>
+      </li>
+    </ul>
+
+    <h2 class="section-title">Бесплатно, а Premium — по желанию</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Бесплатно для всех</h3>
+        <ul>
+          <li>Сканирование и оба ответа — без ограничений</li>
+          <li>Выбор того, чего вы избегаете, включая основные аллергены</li>
+          <li>Таблица Е-кодов, оценка питательности и полная таблица на 100 г</li>
+          <li>История последних 30 проверок</li>
+          <li>20 чтений этикетки с ИИ в день</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Tarkib Premium <span class="badge">PRO</span></h3>
+        <ul>
+          <li>Пищевая ценность на порцию и на всю упаковку, % дневной нормы и своя дневная норма калорий</li>
+          <li>Неограниченная история, избранное и поиск</li>
+          <li>Свои слова и пункты диеты в списке «Чего я избегаю»</li>
+        </ul>
+        <p class="small">Ежемесячно, ежегодно (3 дня бесплатного пробного периода для новых подписчиков, которым он доступен) или разовая покупка навсегда — через App Store.</p>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="card">
+        <h3>Находка, а не вердикт</h3>
+        <p>Tarkib сообщает, что найдено в составе на упаковке. Рецептуры меняются, поэтому сверяйтесь с упаковкой в руках. Если сомневаетесь — спросите производителя.</p>
+      </div>
+      <div class="card">
+        <h3>Есть вопросы?</h3>
+        <p>Смотрите <a href="support.html">Поддержку</a> и <a href="privacy.html">Политику конфиденциальности</a> (на английском и узбекском) или пишите на <a href="mailto:islam.yadgarov.677@gmail.com">islam.yadgarov.677@gmail.com</a>.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Знайте, что вы едите</h2>
+      <p>Бесплатно в App Store для iPhone.</p>
+      <a class="button" href="https://apps.apple.com/app/id6833124719">Загрузить в App Store</a>
     </div>
   </section>
 </main>

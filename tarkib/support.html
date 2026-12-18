@@ -50,8 +50,8 @@ footer.wrap{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;pa
 .switch a{display:block;padding:.3rem .9rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
 .switch a.on{background:var(--accent);color:var(--bg)}
 @supports selector(:has(a)){
-  main:has(#uz:target) #en{display:none}
-  main:not(:has(#uz:target)) #uz{display:none}
+  main:has(#uz:target) #en,main:has(#ru:target) #en{display:none}
+  main:not(:has(#uz:target)) #uz,main:not(:has(#ru:target)) #ru{display:none}
 }
 .hero{position:relative;overflow:hidden;margin:1rem 0 0;border-radius:1.75rem;color:var(--hero-ink);background:radial-gradient(120% 90% at 100% 0%,rgba(233,196,106,.22),transparent 55%),linear-gradient(160deg,var(--hero-b),var(--hero-a));display:grid;gap:1.5rem;padding:2.25rem 1.5rem 0;grid-template-columns:1fr}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.4rem 0 .8rem;letter-spacing:-.01em}
